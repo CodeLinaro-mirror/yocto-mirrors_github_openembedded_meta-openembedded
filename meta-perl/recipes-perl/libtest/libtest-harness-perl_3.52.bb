@@ -35,7 +35,20 @@ S = "${UNPACKDIR}/Test-Harness-${PV}"
 inherit cpan ptest-perl
 
 RDEPENDS:${PN} += "\
+    perl-module-base \
     perl-module-benchmark \
+    perl-module-constant \
+    perl-module-errno \
+    perl-module-file-basename \
+    perl-module-file-find \
+    perl-module-file-glob \
+    perl-module-file-path \
+    perl-module-file-spec \
+    perl-module-getopt-long \
+    perl-module-io-handle \
+    perl-module-io-select \
+    perl-module-posix \
+    perl-module-text-parsewords \
 "
 
 RDEPENDS:${PN}-ptest += "\
