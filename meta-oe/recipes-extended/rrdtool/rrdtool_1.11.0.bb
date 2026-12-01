@@ -135,17 +135,19 @@ FILES:${PN}-doc += "${datadir}/rrdtool/examples"
 
 DESCRIPTION:${PN}-perl = \
 "The ${PN}-perl package includes RRDtool bindings for perl."
-FILES:${PN}-perl = "${libdir}/perl/vendor_perl/*/*.pm \
-    ${libdir}/perl/vendor_perl/*/auto/RRDs/RRDs.*"
+FILES:${PN}-perl = "${libdir}/perl5/vendor_perl/*/*.pm \
+    ${libdir}/perl5/vendor_perl/*/*/*.pm \
+    ${libdir}/perl5/vendor_perl/*/*/auto/RRDs/RRDs.*"
 RDEPENDS:${PN}-perl = "perl perl-module-lib perl-module-getopt-long perl-module-time-hires \
-    perl-module-io-file perl-module-ipc-open2 perl-module-io-socket"
+    perl-module-io-file perl-module-ipc-open2 perl-module-io-socket \
+    perl-module-carp perl-module-dynaloader perl-module-fcntl perl-module-io-handle"
 
 DESCRIPTION:${PN}-python = \
 "The ${PN}-python package includes RRDtool bindings for python."
 FILES:${PN}-python = "${PYTHON_SITEPACKAGES_DIR}/*"
 RDEPENDS:${PN}-python = "python3"
 
-FILES:${PN}-dbg += "${libdir}/perl/vendor_perl/*/auto/RRDs/.debug \
+FILES:${PN}-dbg += "${libdir}/perl5/vendor_perl/*/*/auto/RRDs/.debug \
     ${PYTHON_SITEPACKAGES_DIR}/.debug"
 
 # http://errors.yoctoproject.org/Errors/Details/766911/
