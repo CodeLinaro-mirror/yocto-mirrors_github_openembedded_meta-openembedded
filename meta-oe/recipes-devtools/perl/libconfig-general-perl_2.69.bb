@@ -16,6 +16,19 @@ EXTRA_CPANFLAGS = "EXPATLIBPATH=${STAGING_LIBDIR} EXPATINCPATH=${STAGING_INCDIR}
 
 inherit cpan
 
+RDEPENDS:${PN} += "\
+    perl-module-base \
+    perl-module-bytes \
+    perl-module-carp-heavy \
+    perl-module-constant \
+    perl-module-data-dumper \
+    perl-module-english \
+    perl-module-file-glob \
+    perl-module-file-spec-functions \
+    perl-module-filehandle \
+    perl-module-io-file \
+"
+
 do_compile() {
     export LIBC="$(find ${STAGING_DIR_TARGET}/${base_libdir}/ -name 'libc-*.so')"
     cpan_do_compile
