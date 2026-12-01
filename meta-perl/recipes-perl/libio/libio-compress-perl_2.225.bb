@@ -36,6 +36,12 @@ RDEPENDS:${PN} += "\
     perl-module-utf8 \
     libcompress-raw-bzip2-perl \
     libcompress-raw-zlib-perl \
+    perl-module-data-dumper \
+    perl-module-feature \
+    perl-module-getopt-long \
+    perl-module-io-file \
+    perl-module-io-handle \
+    perl-module-symbol \
 "
 
 inherit update-alternatives
