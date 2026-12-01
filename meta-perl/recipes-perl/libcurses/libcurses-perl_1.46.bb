@@ -25,6 +25,8 @@ CFLAGS:append:libc-musl = "${@' -DNCURSES_WIDECHAR=1' if bb.utils.to_boolean((d.
 
 inherit cpan
 
+RDEPENDS:${PN} += "perl-module-dynaloader"
+
 do_compile() {
     export LIBC="$(find ${STAGING_DIR_TARGET}/${base_libdir}/ -name 'libc-*.so')"
     cpan_do_compile
