@@ -33,13 +33,19 @@ do_install:append() {
 
 RDEPENDS:${PN}:class-target = " \
     perl \
+    perl-module-base \
     perl-module-carp \
     perl-module-exporter \
     perl-module-exporter-heavy \
     perl-module-dynaloader \
     perl-module-io-dir \
+    perl-module-load \
     perl-module-scalar-util \
     perl-module-universal \
+    perl-module-data-dumper \
+    perl-module-getopt-long \
+    perl-module-io-select \
+    perl-module-ipc-open3 \
 "
 
 RDEPENDS:${PN}-ptest += " \
