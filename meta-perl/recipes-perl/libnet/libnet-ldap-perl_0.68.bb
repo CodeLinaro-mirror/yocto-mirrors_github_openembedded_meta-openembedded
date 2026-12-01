@@ -30,7 +30,9 @@ RDEPENDS:${PN} += " \
     libconvert-asn1-perl \
     libio-socket-ssl-perl \
     libauthen-sasl-perl \
+    perl-module-base \
     perl-module-integer \
+    libxml-sax-base-perl \
 "
 
 RDEPENDS:${PN}-ptest += " \
