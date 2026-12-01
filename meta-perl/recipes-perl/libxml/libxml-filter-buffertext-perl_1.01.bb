@@ -10,7 +10,7 @@ SECTION = "libs"
 LICENSE = "Artistic-1.0 OR GPL-1.0-or-later"
 HOMEPAGE = "https://metacpan.org/dist/XML-Filter-BufferText"
 DEPENDS += "libxml-sax-perl-native"
-RDEPENDS:${PN} += "libxml-sax-perl"
+RDEPENDS:${PN} += "libxml-sax-perl perl-module-base"
 
 SRC_URI = "${CPAN_MIRROR}/authors/id/R/RB/RBERJON/XML-Filter-BufferText-${PV}.tar.gz"
 SRC_URI[sha256sum] = "8fd2126d3beec554df852919f4739e689202cbba6a17506e9b66ea165841a75c"
