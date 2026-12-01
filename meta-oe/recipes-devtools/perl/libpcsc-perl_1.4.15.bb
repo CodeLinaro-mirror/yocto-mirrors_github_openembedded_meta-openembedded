@@ -19,6 +19,6 @@ inherit cpan pkgconfig
 
 DEPENDS += "pcsc-lite"
 
-RDEPENDS:${PN} += "perl-module-carp"
+RDEPENDS:${PN} += "perl-module-carp perl-module-dynaloader"
 
 BBCLASSEXTEND = "native"
