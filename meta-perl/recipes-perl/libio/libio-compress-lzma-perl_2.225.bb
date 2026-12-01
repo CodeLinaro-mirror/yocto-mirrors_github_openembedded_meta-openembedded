@@ -19,6 +19,7 @@ RDEPENDS:${PN} += "\
     perl-module-autoloader \
     libcompress-raw-lzma-perl \
     libio-compress-perl \
+    perl-module-io-file \
 "
 
 BBCLASSEXTEND = "native"
