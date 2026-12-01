@@ -17,4 +17,6 @@ S = "${UNPACKDIR}/Locale-gettext-${PV}"
 
 inherit cpan
 
+RDEPENDS:${PN} += "perl-module-dynaloader perl-module-posix"
+
 BBCLASSEXTEND = "native"
