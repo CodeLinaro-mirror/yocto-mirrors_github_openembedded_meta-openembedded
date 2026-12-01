@@ -17,6 +17,7 @@ RDEPENDS:${PN} += "\
     libxml2 \
     libxml-sax-perl \
     libxml-sax-base-perl \
+    perl-module-base \
     perl-module-encode \
     perl-module-data-dumper \
     zlib \
