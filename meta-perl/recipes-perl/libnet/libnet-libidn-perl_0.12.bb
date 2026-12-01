@@ -28,6 +28,8 @@ inherit cpan
 
 FILES:${PN}-dbg += "${libdir}/perl/vendor_perl/*/auto/Net/LibIDN/.debug/"
 
+RDEPENDS:${PN} += "perl-module-autoloader perl-module-dynaloader perl-module-errno"
+
 do_configure:prepend() {
     rm -rf ${S}/.pc/
 }
