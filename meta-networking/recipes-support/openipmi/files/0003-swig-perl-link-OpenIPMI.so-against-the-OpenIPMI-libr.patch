@@ -1,0 +1,33 @@
+From: Tim Orling <tim.orling@konsulko.com>
+Subject: [PATCH] swig/perl: build OpenIPMI.so as a module linked against
+ the OpenIPMI libraries
+
+The perl binding is built from libOpenIPMI.la without any LIBADD, so
+OpenIPMI.so has no NEEDED entries for libOpenIPMI and friends and fails
+to load:
+
+  OpenIPMI.so: undefined symbol: i__ipmi_debug_malloc
+
+Link it against the same libraries as the python binding, using the
+perl POSIX OS handler library. Also build it with -module
+-avoid-version like the python binding: otherwise it gets the SONAME
+libOpenIPMI.so.0, so the dynamic loader takes it for the real
+libOpenIPMI.so.0 and never loads that, and libOpenIPMIcmdlang.so.0
+fails with undefined symbols.
+
+Upstream-Status: Pending
+AI-Generated: Uses Claude Code (Claude Opus 5.5)
+Signed-off-by: Tim Orling <tim.orling@konsulko.com>
+---
+--- a/swig/perl/Makefile.am
++++ b/swig/perl/Makefile.am
+@@ -17,7 +17,8 @@
+ 
+ nodist_libOpenIPMI_la_SOURCES = OpenIPMI_wrap.c
+ libOpenIPMI_la_SOURCES = OpenIPMI_perl.c
+-libOpenIPMI_la_LDFLAGS = -rpath /nowhere -no-undefined
++libOpenIPMI_la_LDFLAGS = -module -avoid-version -rpath /nowhere -no-undefined
++libOpenIPMI_la_LIBADD = $(OPENIPMI_SWIG_LIBS) $(PERL_POSIX_LIB)
+ 
+ OpenIPMI_wrap.c OpenIPMI.pm: $(top_srcdir)/swig/OpenIPMI.i OpenIPMI_lang.i
+ 	$(SWIG) $(DEFS) -perl5 -o OpenIPMI_wrap.c -I$(top_srcdir)/swig/perl $<

@@ -30,6 +30,7 @@ SRC_URI = "${SOURCEFORGE_MIRROR}/openipmi/OpenIPMI-${PV}.tar.gz \
            file://include_sys_types.patch \
            file://0001-Makefile.am-Pass-BUILD_CFLAGS-to-BUILD_CC.patch \
            file://0002-swig-python-OpenIPMI_lang.i-add-py2-py3-C-API-compa.patch \
+           file://0003-swig-perl-link-OpenIPMI.so-against-the-OpenIPMI-libr.patch \
            file://openipmi-helper \
            file://ipmi.service \
            "
@@ -51,20 +52,22 @@ EXTRA_OECONF = "--disable-static \
 PACKAGECONFIG ??= "gdbm"
 PACKAGECONFIG[gdbm] = "ac_cv_header_gdbm_h=yes,ac_cv_header_gdbm_h=no,gdbm,"
 
-PACKAGES += "${PN}-perl ${PN}-python"
-PRIVATE_LIBS:${PN}-perl = "libOpenIPMI.so.0"
+PACKAGES =+ "${PN}-perl ${PN}-python"
+PRIVATE_LIBS:${PN}-perl = "libOpenIPMI.so"
 
 FILES:${PN}-perl = " \
-    ${libdir}/perl/vendor_perl/*/OpenIPMI.pm \
-    ${libdir}/perl/vendor_perl/*/auto/OpenIPMI/OpenIPMI.so \
+    ${libdir}/perl5/vendor_perl/*/OpenIPMI.pm \
+    ${libdir}/perl5/vendor_perl/*/auto/OpenIPMI/OpenIPMI.so \
     "
 
 FILES:${PN}-python = "${PYTHON_SITEPACKAGES_DIR}"
 
 FILES:${PN}-dbg += " \
-    ${libdir}/perl/vendor_perl/*/auto/OpenIPMI/.debug \
+    ${libdir}/perl5/vendor_perl/*/auto/OpenIPMI/.debug \
     ${PYTHON_SITEPACKAGES_DIR}/.debug \
     "
+
+RDEPENDS:${PN}-perl = "perl perl-module-base perl-module-dynaloader perl-module-exporter"
 
 do_configure () {
     # The release tarball lacks ChangeLog, which automake's gnu strictness requires
@@ -83,7 +86,7 @@ do_configure () {
         echo "SAL: libdir = $libdir"
         sed -i -e "/^PERL_CFLAGS/s:-I/usr/local/include:-I${STAGING_INCDIR_NATIVE}:g" $i
         sed -i -e "/^PERL_CFLAGS/s:-I .* :-I ${STAGING_LIBDIR}${PERL_OWN_DIR}/perl5/${@get_perl_version(d)}/${@get_perl_arch(d)}/CORE :g" $i
-        sed -i -e "/^PERL_INSTALL_DIR/s:^PERL_INSTALL_DIR = .*:PERL_INSTALL_DIR = ${libdir}/perl/vendor_perl/$perl_ver:g" $i
+        sed -i -e "/^PERL_INSTALL_DIR/s:^PERL_INSTALL_DIR = .*:PERL_INSTALL_DIR = ${libdir}/perl5/vendor_perl/$perl_ver:g" $i
     done
 }
 
@@ -97,13 +100,7 @@ do_install:append () {
     install -m 0755 -d ${D}${sysconfdir}/sysconfig ${D}${sysconfdir}/init.d
     install -m 0755 ${S}/ipmi.init ${D}${sysconfdir}/init.d/ipmi
     install -m 0644 ${S}/ipmi.sysconf ${D}${sysconfdir}/sysconfig/ipmi
-    # SAL: mv: cannot stat `/localdisk/loadbuild/slittle1/workspace/cgts_test_build/bitbake_build/tmp/work/x86_64-wrs-linux/openipmi-2.0.19-r4/image/usr/lib64/perl5': No such file or directory
-    # SAL: real path to perl is /localdisk/loadbuild/slittle1/workspace/cgts_test_build/bitbake_build/tmp/work/x86_64-wrs-linux/perl-5.14.2-r8.3/package/usr/lib64/perl5 and it is a symlink to perl so no need to mv.
-    if [ -d ${D}${libdir}/perl5 ]
-    then
-        mv ${D}${libdir}/perl5 ${D}${libdir}/perl
-    fi
- 
+
     # for systemd
     install -d ${D}${systemd_unitdir}/system
     install -m 0664 ${UNPACKDIR}/ipmi.service ${D}${systemd_unitdir}/system
