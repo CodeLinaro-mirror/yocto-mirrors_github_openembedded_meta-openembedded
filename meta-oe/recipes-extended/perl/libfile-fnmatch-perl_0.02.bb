@@ -18,4 +18,6 @@ S = "${UNPACKDIR}/File-FnMatch-${PV}"
 
 inherit cpan
 
+RDEPENDS:${PN} += "perl-module-dynaloader"
+
 BBCLASSEXTEND = "native"
