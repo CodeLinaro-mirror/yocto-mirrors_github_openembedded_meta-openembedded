@@ -22,3 +22,5 @@ S = "${UNPACKDIR}/Text-Iconv-${PV}"
 inherit cpan
 
 FILES:${PN}-dbg += "${libdir}/perl/vendor_perl/*/auto/Text/Iconv/.debug/"
+
+RDEPENDS:${PN} += "perl-module-autoloader perl-module-dynaloader"
